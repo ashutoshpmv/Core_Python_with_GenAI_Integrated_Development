@@ -418,10 +418,7 @@ selected_day = st.sidebar.selectbox(
 python_files = get_python_files(selected_day)
 
 
-# --------------------------------------------------
-# DASHBOARD METRICS
-# --------------------------------------------------
-
+# Dashboard metrics
 col1, col2, col3 = st.columns(3)
 
 col1.metric("Available Days", len(days))
