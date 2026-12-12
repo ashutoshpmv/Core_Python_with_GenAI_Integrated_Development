@@ -121,6 +121,56 @@ hr {
     }
 }
 
+/* ===== FIX TEXT VISIBILITY ===== */
+
+/* Dashboard metric labels */
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p {
+    color: #A5C7D8 !important;
+    opacity: 1 !important;
+}
+
+/* Dashboard metric numbers */
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] div {
+    color: #E6F7FF !important;
+    opacity: 1 !important;
+}
+
+/* All widget labels */
+div[data-testid="stWidgetLabel"],
+div[data-testid="stWidgetLabel"] p,
+.stSelectbox label,
+.stTextInput label,
+.stNumberInput label {
+    color: #E6F7FF !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar labels and text */
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color: #E6F7FF !important;
+    opacity: 1 !important;
+}
+
+/* General descriptive text */
+.stMarkdown p,
+.stCaption {
+    color: #C5D5E0 !important;
+}
+
+/* Keep dropdown options readable */
+div[data-baseweb="select"] * {
+    color: #202A35;
+}
+
+/* Keep selected dropdown text readable */
+div[data-baseweb="select"] > div {
+    background-color: #F5F7FA;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
