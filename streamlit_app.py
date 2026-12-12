@@ -231,6 +231,24 @@ st.markdown(
         }}
     }}
 
+/* Make Streamlit toolbar icons visible */
+header[data-testid="stHeader"] {
+    background-color: #071D2B !important;
+}
+
+header[data-testid="stHeader"] button {
+    color: #E6F7FF !important;
+}
+
+header[data-testid="stHeader"] svg {
+    color: #E6F7FF !important;
+    filter: brightness(0) invert(1);
+}
+
+[data-testid="stToolbar"] {
+    color: #E6F7FF !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True
@@ -304,38 +322,32 @@ python_files = get_python_files(selected_day)
 # CUSTOM DASHBOARD METRIC CARDS
 # ==================================================
 
-def metric_card(label, value):
-    st.markdown(
-        f"""
-        <div style="
-            background: {SURFACE};
-            border: 1px solid {BORDER};
-            border-radius: 14px;
-            padding: 22px;
-            min-height: 112px;
-            transition: transform 0.25s ease,
-                        box-shadow 0.25s ease;
-        ">
-            <div style="
-                color: {MUTED};
-                font-size: 14px;
-                font-weight: 600;
-                margin-bottom: 12px;
-            ">
-                {label}
-            </div>
 
-            <div style="
-                color: {TEXT};
-                font-size: 30px;
-                font-weight: 700;
-            ">
-                {value}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+def metric_card(label, value):
+    html = f"""<div style="
+        background-color: {SURFACE};
+        border: 1px solid {BORDER};
+        border-radius: 14px;
+        padding: 22px;
+        min-height: 112px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    ">
+        <div style="
+            color: {MUTED};
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        ">{label}</div>
+
+        <div style="
+            color: {TEXT};
+            font-size: 30px;
+            font-weight: 700;
+        ">{value}</div>
+    </div>"""
+
+    st.markdown(html, unsafe_allow_html=True)
+
 
 
 col1, col2, col3 = st.columns(3)
