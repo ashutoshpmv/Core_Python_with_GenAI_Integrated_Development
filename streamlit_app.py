@@ -3,9 +3,9 @@ from pathlib import Path
 import ipaddress
 import streamlit as st
 
-# --------------------------------------------------
+# ==================================================
 # PAGE CONFIGURATION
-# --------------------------------------------------
+# ==================================================
 
 st.set_page_config(
     page_title="Python Learning Lab",
@@ -13,173 +13,12 @@ st.set_page_config(
     layout="wide"
 )
 
-# Modern styling and subtle animations
-st.markdown("""
-<style>
-
-/* Main page entrance animation */
-@keyframes pageEnter {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.stMainBlockContainer {
-    animation: pageEnter 0.7s ease-out;
-}
-
-/* Main heading */
-h1 {
-    font-weight: 750 !important;
-    letter-spacing: -1px;
-}
-
-/* Section headings */
-h2, h3 {
-    font-weight: 650 !important;
-    letter-spacing: -0.3px;
-}
-
-/* Dashboard metric cards */
-div[data-testid="stMetric"] {
-    padding: 20px;
-    border-radius: 14px;
-    border: 1px solid rgba(128, 128, 128, 0.22);
-    background: rgba(128, 128, 128, 0.045);
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease;
-}
-
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
-    border-color: rgba(128, 128, 128, 0.5);
-}
-
-/* Buttons */
-.stButton > button {
-    border-radius: 10px;
-    font-weight: 600;
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-.stButton > button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
-}
-
-/* Select boxes */
-div[data-baseweb="select"] {
-    border-radius: 10px;
-    transition: box-shadow 0.2s ease;
-}
-
-/* Tabs */
-.stTabs [data-baseweb="tab"] {
-    transition: background-color 0.2s ease,
-                border-color 0.2s ease;
-    border-radius: 7px 7px 0 0;
-}
-
-/* Code blocks */
-.stCodeBlock {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(128, 128, 128, 0.18);
-}
-
-/* Networking exercise result messages */
-div[data-testid="stAlert"] {
-    border-radius: 12px;
-    animation: pageEnter 0.35s ease-out;
-}
-
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    border-right: 1px solid rgba(128, 128, 128, 0.15);
-}
-
-/* Dividers */
-hr {
-    opacity: 0.35;
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-/* ===== FIX TEXT VISIBILITY ===== */
-
-/* Dashboard metric labels */
-div[data-testid="stMetricLabel"],
-div[data-testid="stMetricLabel"] p {
-    color: #A5C7D8 !important;
-    opacity: 1 !important;
-}
-
-/* Dashboard metric numbers */
-div[data-testid="stMetricValue"],
-div[data-testid="stMetricValue"] div {
-    color: #E6F7FF !important;
-    opacity: 1 !important;
-}
-
-/* All widget labels */
-div[data-testid="stWidgetLabel"],
-div[data-testid="stWidgetLabel"] p,
-.stSelectbox label,
-.stTextInput label,
-.stNumberInput label {
-    color: #E6F7FF !important;
-    opacity: 1 !important;
-}
-
-/* Sidebar labels and text */
-section[data-testid="stSidebar"] label,
-section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
-    color: #E6F7FF !important;
-    opacity: 1 !important;
-}
-
-/* General descriptive text */
-.stMarkdown p,
-.stCaption {
-    color: #C5D5E0 !important;
-}
-
-/* Keep dropdown options readable */
-div[data-baseweb="select"] * {
-    color: #202A35;
-}
-
-/* Keep selected dropdown text readable */
-div[data-baseweb="select"] > div {
-    background-color: #F5F7FA;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
 ROOT = Path(__file__).parent
 
 
-# --------------------------------------------------
-# FOUR APPLICATION THEMES
-# --------------------------------------------------
+# ==================================================
+# FOUR THEMES
+# ==================================================
 
 THEMES = {
     "Midnight": {
@@ -188,7 +27,7 @@ THEMES = {
         "sidebar": "#151B26",
         "text": "#F1F5F9",
         "muted": "#A0AEC0",
-        "primary": "#8B5CF6",
+        "primary": "#A78BFA",
         "border": "#303B4D"
     },
 
@@ -224,46 +63,149 @@ THEMES = {
 }
 
 
-# --------------------------------------------------
-# SIDEBAR: THEME SELECTION
-# --------------------------------------------------
+# ==================================================
+# THEME SELECTION
+# ==================================================
 
 st.sidebar.title("🎨 Appearance")
 
 selected_theme = st.sidebar.selectbox(
     "Choose your theme",
     list(THEMES.keys()),
-    index=0
+    key="app_theme"
 )
 
 theme = THEMES[selected_theme]
 
+BG = theme["background"]
+SURFACE = theme["surface"]
+SIDEBAR = theme["sidebar"]
+TEXT = theme["text"]
+MUTED = theme["muted"]
+PRIMARY = theme["primary"]
+BORDER = theme["border"]
 
-# --------------------------------------------------
-# CUSTOM CSS: ANIMATIONS AND STYLING
-# --------------------------------------------------
+
+# ==================================================
+# GLOBAL STYLING
+# ==================================================
 
 st.markdown(
     f"""
     <style>
 
-    /* Main application background */
+    /* Main application */
     .stApp {{
-        background-color: {theme["background"]};
-        color: {theme["text"]};
+        background-color: {BG} !important;
+        color: {TEXT} !important;
     }}
 
-    /* Sidebar background */
+    /* Remove white Streamlit top header */
+    header[data-testid="stHeader"],
+    [data-testid="stHeader"],
+    .stAppHeader {{
+        background-color: {BG} !important;
+    }}
+
+    /* Top toolbar */
+    [data-testid="stToolbar"] {{
+        background-color: {BG} !important;
+    }}
+
+    /* Main content */
+    .stMainBlockContainer {{
+        animation: fadeIn 0.65s ease-out;
+    }}
+
+    /* Sidebar */
     section[data-testid="stSidebar"] {{
-        background-color: {theme["sidebar"]};
-        border-right: 1px solid {theme["border"]};
+        background-color: {SIDEBAR} !important;
+        border-right: 1px solid {BORDER};
     }}
 
-    /* Main content entrance animation */
+    section[data-testid="stSidebar"] > div {{
+        background-color: {SIDEBAR} !important;
+    }}
+
+    /* All headings */
+    h1, h2, h3, h4 {{
+        color: {TEXT} !important;
+    }}
+
+    /* Normal text */
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stCaptionContainer"],
+    .stMarkdown {{
+        color: {TEXT};
+    }}
+
+    /* Widget labels */
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    .stSelectbox label,
+    .stTextInput label,
+    .stNumberInput label {{
+        color: {TEXT} !important;
+        opacity: 1 !important;
+    }}
+
+    /* Sidebar text */
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p {{
+        color: {TEXT} !important;
+    }}
+
+    /* Select boxes and input fields */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="base-input"] {{
+        border-radius: 9px;
+    }}
+
+    /* Buttons */
+    .stButton > button {{
+        border-radius: 10px;
+        border: 1px solid {BORDER};
+        transition: all 0.25s ease;
+    }}
+
+    .stButton > button:hover {{
+        transform: translateY(-2px);
+        border-color: {PRIMARY};
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+    }}
+
+    /* Code blocks */
+    .stCodeBlock {{
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid {BORDER};
+    }}
+
+    /* Tabs */
+    .stTabs [data-baseweb="tab"] {{
+        color: {TEXT} !important;
+        transition: all 0.2s ease;
+    }}
+
+    .stTabs [aria-selected="true"] {{
+        color: {PRIMARY} !important;
+    }}
+
+    /* Dividers */
+    hr {{
+        border-color: {BORDER} !important;
+        opacity: 0.65;
+    }}
+
+    /* Animations */
     @keyframes fadeIn {{
         from {{
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
         }}
         to {{
             opacity: 1;
@@ -271,84 +213,21 @@ st.markdown(
         }}
     }}
 
-    .stMainBlockContainer {{
-        animation: fadeIn 0.7s ease-in-out;
+    /* Smooth sidebar */
+    section[data-testid="stSidebar"] {{
+        transition: background-color 0.3s ease;
     }}
 
-    /* Headings */
-    h1, h2, h3 {{
-        color: {theme["text"]} !important;
-    }}
-
-    /* General text */
-    p, label, span {{
-        color: inherit;
-    }}
-
-    /* Buttons */
-    .stButton > button {{
-        background-color: {theme["primary"]};
-        color: white;
-        border: none;
-        border-radius: 10px;
-        transition: all 0.25s ease-in-out;
-    }}
-
-    .stButton > button:hover {{
-        transform: translateY(-3px);
-        filter: brightness(1.12);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
-    }}
-
-    /* Metrics */
-    div[data-testid="stMetric"] {{
-        background-color: {theme["surface"]};
-        border: 1px solid {theme["border"]};
-        padding: 18px;
+    /* Alerts */
+    div[data-testid="stAlert"] {{
         border-radius: 12px;
-        transition: transform 0.25s ease;
     }}
 
-    div[data-testid="stMetric"]:hover {{
-        transform: translateY(-3px);
-    }}
-
-    /* Code blocks */
-    .stCodeBlock {{
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid {theme["border"]};
-    }}
-
-    /* Tabs */
-    .stTabs [data-baseweb="tab"] {{
-        transition: all 0.2s ease-in-out;
-    }}
-
-    .stTabs [aria-selected="true"] {{
-        color: {theme["primary"]} !important;
-    }}
-
-    /* Select boxes and inputs */
-    div[data-baseweb="select"] {{
-        border-radius: 8px;
-    }}
-
-    /* Dividers */
-    hr {{
-        border-color: {theme["border"]};
-    }}
-
-    /* Footer */
-    footer {{
-        visibility: hidden;
-    }}
-
-    /* Respect reduced-motion preferences */
+    /* Accessibility */
     @media (prefers-reduced-motion: reduce) {{
         *, *::before, *::after {{
-            animation-duration: 0.01ms !important;
-            transition-duration: 0.01ms !important;
+            animation: none !important;
+            transition: none !important;
         }}
     }}
 
@@ -358,9 +237,9 @@ st.markdown(
 )
 
 
-# --------------------------------------------------
-# AUTOMATIC DAY FOLDER DETECTION
-# --------------------------------------------------
+# ==================================================
+# DAY FOLDER DETECTION
+# ==================================================
 
 def get_day_folders():
     folders = [
@@ -369,16 +248,19 @@ def get_day_folders():
         and folder.name.lower().startswith("day")
     ]
 
-    return sorted(folders, key=lambda x: x.name.lower())
+    return sorted(
+        folders,
+        key=lambda folder: folder.name.lower()
+    )
 
 
 def get_python_files(folder):
     return sorted(folder.glob("*.py"))
 
 
-# --------------------------------------------------
-# APPLICATION HEADING
-# --------------------------------------------------
+# ==================================================
+# APPLICATION HEADER
+# ==================================================
 
 st.title("🐍 Python Learning Lab")
 
@@ -394,9 +276,9 @@ st.write(
 st.divider()
 
 
-# --------------------------------------------------
-# SIDEBAR: LEARNING ROADMAP
-# --------------------------------------------------
+# ==================================================
+# LEARNING ROADMAP
+# ==================================================
 
 days = get_day_folders()
 
@@ -418,19 +300,62 @@ selected_day = st.sidebar.selectbox(
 python_files = get_python_files(selected_day)
 
 
-# Dashboard metrics
+# ==================================================
+# CUSTOM DASHBOARD METRIC CARDS
+# ==================================================
+
+def metric_card(label, value):
+    st.markdown(
+        f"""
+        <div style="
+            background: {SURFACE};
+            border: 1px solid {BORDER};
+            border-radius: 14px;
+            padding: 22px;
+            min-height: 112px;
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        ">
+            <div style="
+                color: {MUTED};
+                font-size: 14px;
+                font-weight: 600;
+                margin-bottom: 12px;
+            ">
+                {label}
+            </div>
+
+            <div style="
+                color: {TEXT};
+                font-size: 30px;
+                font-weight: 700;
+            ">
+                {value}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 col1, col2, col3 = st.columns(3)
 
-col1.metric("Available Days", len(days))
-col2.metric("Python Files", len(python_files))
-col3.metric("Learning Path", "5 Days")
+with col1:
+    metric_card("Available Days", len(days))
+
+with col2:
+    metric_card("Python Files", len(python_files))
+
+with col3:
+    metric_card("Learning Path", "5 Days")
+
 
 st.divider()
 
 
-# --------------------------------------------------
-# DAY OVERVIEW AND CODE VIEWER
-# --------------------------------------------------
+# ==================================================
+# DAY OVERVIEW AND PYTHON CODE VIEWER
+# ==================================================
 
 st.header(
     f"📚 {selected_day.name.upper()} Learning Material"
@@ -487,15 +412,14 @@ else:
 st.divider()
 
 
-# --------------------------------------------------
+# ==================================================
 # INTERACTIVE NETWORKING PLAYGROUND
-# --------------------------------------------------
+# ==================================================
 
 st.header("🧪 Interactive Networking Playground")
 
 st.write(
-    "Try these small Python exercises directly "
-    "in your browser."
+    "Try these small Python exercises directly in your browser."
 )
 
 lab = st.selectbox(
@@ -521,9 +445,7 @@ if lab == "IP Address Validator":
 
         try:
 
-            address = ipaddress.ip_address(
-                ip.strip()
-            )
+            address = ipaddress.ip_address(ip.strip())
 
             st.success(
                 f"Valid IP address: {address}"
@@ -534,8 +456,7 @@ if lab == "IP Address Validator":
             )
 
             st.write(
-                f"IP type: "
-                f"{'Private' if address.is_private else 'Public'}"
+                f"IP type: {'Private' if address.is_private else 'Public'}"
             )
 
         except ValueError:
@@ -607,13 +528,12 @@ elif lab == "Hostname Formatter":
             )
 
 
-# --------------------------------------------------
+# ==================================================
 # FOOTER
-# --------------------------------------------------
+# ==================================================
 
 st.divider()
 
 st.caption(
-    "🐍 Python Learning Lab | "
-    "Built with Python and Streamlit"
+    "🐍 Python Learning Lab | Built with Python and Streamlit"
 )
