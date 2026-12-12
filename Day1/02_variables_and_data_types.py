@@ -238,4 +238,57 @@ print(decoded_message)
 print(type(decoded_message))
 
 
-# End of Day 1 - File 02
+
+# Final Day 1 revision: None, print() and bytes
+
+# 1. Understanding None
+result = None
+
+print(result)
+print(type(result))
+
+
+# 2. Understanding the return value of print()
+rv = print("Hello")
+
+print(rv)
+print(rv == None)
+print(type(rv))
+
+
+# 3. print() inside a conditional statement
+if print("Hello"):
+    print("Yes")
+else:
+    print("No")
+
+
+# 4. Creating a bytes object
+v = b"Abc"
+
+print(type(v))
+print(v[0])
+print(v[-1])
+
+
+# 5. Iterating over bytes
+for item in v:
+    print(item)
+
+
+# 6. Convert bytes into a string
+decoded_text = v.decode("utf-8")
+print(decoded_text)
+
+
+# 7. Convert a string into bytes
+msg = "This is test message device-A"
+
+transmit = msg.encode("utf-8")
+print(transmit)
+
+
+# 8. Convert transmitted bytes back into text
+final_msg = transmit.decode("utf-8")
+print(final_msg)
+
