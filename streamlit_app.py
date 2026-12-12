@@ -4,7 +4,7 @@ import ipaddress
 import streamlit as st
 
 # ==================================================
-# PAGE CONFIGURATION
+# 1. PAGE CONFIGURATION
 # ==================================================
 
 st.set_page_config(
@@ -17,7 +17,7 @@ ROOT = Path(__file__).parent
 
 
 # ==================================================
-# FOUR THEMES
+# 2. FOUR APPLICATION THEMES
 # ==================================================
 
 THEMES = {
@@ -64,7 +64,7 @@ THEMES = {
 
 
 # ==================================================
-# THEME SELECTION
+# 3. THEME SELECTION
 # ==================================================
 
 st.sidebar.title("🎨 Appearance")
@@ -87,37 +87,59 @@ BORDER = theme["border"]
 
 
 # ==================================================
-# GLOBAL STYLING
+# 4. APPLICATION STYLING
 # ==================================================
 
 st.markdown(
     f"""
     <style>
 
-    /* Main application */
+    /* Main application background */
     .stApp {{
         background-color: {BG} !important;
         color: {TEXT} !important;
     }}
 
-    /* Remove white Streamlit top header */
+    /* Main content animation */
+    .stMainBlockContainer {{
+        animation: fadeIn 0.65s ease-out;
+    }}
+
+    @keyframes fadeIn {{
+        from {{
+            opacity: 0;
+            transform: translateY(10px);
+        }}
+        to {{
+            opacity: 1;
+            transform: translateY(0);
+        }}
+    }}
+
+    /* Top header background */
     header[data-testid="stHeader"],
     [data-testid="stHeader"],
     .stAppHeader {{
         background-color: {BG} !important;
     }}
 
-    /* Top toolbar */
+    /* Top toolbar icons */
+    header[data-testid="stHeader"] button,
+    header[data-testid="stHeader"] button svg {{
+        color: {TEXT} !important;
+        fill: {TEXT} !important;
+    }}
+
+    header[data-testid="stHeader"] svg {{
+        filter: brightness(0) invert(1);
+    }}
+
     [data-testid="stToolbar"] {{
         background-color: {BG} !important;
+        color: {TEXT} !important;
     }}
 
-    /* Main content */
-    .stMainBlockContainer {{
-        animation: fadeIn 0.65s ease-out;
-    }}
-
-    /* Sidebar */
+    /* Sidebar background */
     section[data-testid="stSidebar"] {{
         background-color: {SIDEBAR} !important;
         border-right: 1px solid {BORDER};
@@ -127,12 +149,12 @@ st.markdown(
         background-color: {SIDEBAR} !important;
     }}
 
-    /* All headings */
+    /* Headings */
     h1, h2, h3, h4 {{
         color: {TEXT} !important;
     }}
 
-    /* Normal text */
+    /* General text */
     [data-testid="stMarkdownContainer"] p,
     [data-testid="stCaptionContainer"],
     .stMarkdown {{
@@ -149,7 +171,7 @@ st.markdown(
         opacity: 1 !important;
     }}
 
-    /* Sidebar text */
+    /* Sidebar headings and labels */
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3,
@@ -158,11 +180,16 @@ st.markdown(
         color: {TEXT} !important;
     }}
 
-    /* Select boxes and input fields */
+    /* Dropdowns and input fields */
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div,
     div[data-baseweb="base-input"] {{
         border-radius: 9px;
+    }}
+
+    /* Keep dropdown input text readable */
+    div[data-baseweb="select"] input {{
+        color: #202A35 !important;
     }}
 
     /* Buttons */
@@ -201,26 +228,14 @@ st.markdown(
         opacity: 0.65;
     }}
 
-    /* Animations */
-    @keyframes fadeIn {{
-        from {{
-            opacity: 0;
-            transform: translateY(10px);
-        }}
-        to {{
-            opacity: 1;
-            transform: translateY(0);
-        }}
-    }}
-
-    /* Smooth sidebar */
-    section[data-testid="stSidebar"] {{
-        transition: background-color 0.3s ease;
-    }}
-
     /* Alerts */
     div[data-testid="stAlert"] {{
         border-radius: 12px;
+    }}
+
+    /* Sidebar transition */
+    section[data-testid="stSidebar"] {{
+        transition: background-color 0.3s ease;
     }}
 
     /* Accessibility */
@@ -231,24 +246,6 @@ st.markdown(
         }}
     }}
 
-/* Make Streamlit toolbar icons visible */
-header[data-testid="stHeader"] {
-    background-color: #071D2B !important;
-}
-
-header[data-testid="stHeader"] button {
-    color: #E6F7FF !important;
-}
-
-header[data-testid="stHeader"] svg {
-    color: #E6F7FF !important;
-    filter: brightness(0) invert(1);
-}
-
-[data-testid="stToolbar"] {
-    color: #E6F7FF !important;
-}
-
     </style>
     """,
     unsafe_allow_html=True
@@ -256,7 +253,7 @@ header[data-testid="stHeader"] svg {
 
 
 # ==================================================
-# DAY FOLDER DETECTION
+# 5. DISCOVER DAY FOLDERS AND PYTHON FILES
 # ==================================================
 
 def get_day_folders():
@@ -277,7 +274,7 @@ def get_python_files(folder):
 
 
 # ==================================================
-# APPLICATION HEADER
+# 6. APPLICATION HEADER
 # ==================================================
 
 st.title("🐍 Python Learning Lab")
@@ -295,7 +292,7 @@ st.divider()
 
 
 # ==================================================
-# LEARNING ROADMAP
+# 7. LEARNING ROADMAP
 # ==================================================
 
 days = get_day_folders()
@@ -307,6 +304,7 @@ if not days:
     st.stop()
 
 st.sidebar.divider()
+
 st.sidebar.title("📚 Learning Roadmap")
 
 selected_day = st.sidebar.selectbox(
@@ -319,11 +317,14 @@ python_files = get_python_files(selected_day)
 
 
 # ==================================================
-# CUSTOM DASHBOARD METRIC CARDS
+# 8. DASHBOARD METRIC CARDS
 # ==================================================
 
-
 def metric_card(label, value):
+
+    # Keep the opening HTML tag at the start of the string.
+    # This prevents Streamlit from displaying HTML as code.
+
     html = f"""<div style="
         background-color: {SURFACE};
         border: 1px solid {BORDER};
@@ -346,8 +347,10 @@ def metric_card(label, value):
         ">{value}</div>
     </div>"""
 
-    st.markdown(html, unsafe_allow_html=True)
-
+    st.markdown(
+        html,
+        unsafe_allow_html=True
+    )
 
 
 col1, col2, col3 = st.columns(3)
@@ -366,7 +369,7 @@ st.divider()
 
 
 # ==================================================
-# DAY OVERVIEW AND PYTHON CODE VIEWER
+# 9. DAY LEARNING MATERIAL
 # ==================================================
 
 st.header(
@@ -410,7 +413,9 @@ else:
 
     with tab2:
 
-        st.write(f"**File:** `{selected_file.name}`")
+        st.write(
+            f"**File:** `{selected_file.name}`"
+        )
 
         st.write(
             f"**Folder:** `{selected_day.name}`"
@@ -425,7 +430,7 @@ st.divider()
 
 
 # ==================================================
-# INTERACTIVE NETWORKING PLAYGROUND
+# 10. INTERACTIVE NETWORKING PLAYGROUND
 # ==================================================
 
 st.header("🧪 Interactive Networking Playground")
@@ -444,7 +449,9 @@ lab = st.selectbox(
 )
 
 
-# IP ADDRESS VALIDATOR
+# --------------------------------------------------
+# EXERCISE 1: IP ADDRESS VALIDATOR
+# --------------------------------------------------
 
 if lab == "IP Address Validator":
 
@@ -457,7 +464,9 @@ if lab == "IP Address Validator":
 
         try:
 
-            address = ipaddress.ip_address(ip.strip())
+            address = ipaddress.ip_address(
+                ip.strip()
+            )
 
             st.success(
                 f"Valid IP address: {address}"
@@ -478,7 +487,9 @@ if lab == "IP Address Validator":
             )
 
 
-# NETWORK PORT CHECKER
+# --------------------------------------------------
+# EXERCISE 2: NETWORK PORT CHECKER
+# --------------------------------------------------
 
 elif lab == "Network Port Checker":
 
@@ -493,7 +504,9 @@ elif lab == "Network Port Checker":
 
         if port == 0:
 
-            st.warning("Port 0 is reserved.")
+            st.warning(
+                "Port 0 is reserved."
+            )
 
         elif port <= 1023:
 
@@ -514,7 +527,9 @@ elif lab == "Network Port Checker":
             )
 
 
-# HOSTNAME FORMATTER
+# --------------------------------------------------
+# EXERCISE 3: HOSTNAME FORMATTER
+# --------------------------------------------------
 
 elif lab == "Hostname Formatter":
 
@@ -541,7 +556,7 @@ elif lab == "Hostname Formatter":
 
 
 # ==================================================
-# FOOTER
+# 11. FOOTER
 # ==================================================
 
 st.divider()
