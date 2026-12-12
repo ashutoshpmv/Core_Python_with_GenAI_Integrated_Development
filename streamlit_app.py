@@ -13,6 +13,117 @@ st.set_page_config(
     layout="wide"
 )
 
+# Modern styling and subtle animations
+st.markdown("""
+<style>
+
+/* Main page entrance animation */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stMainBlockContainer {
+    animation: pageEnter 0.7s ease-out;
+}
+
+/* Main heading */
+h1 {
+    font-weight: 750 !important;
+    letter-spacing: -1px;
+}
+
+/* Section headings */
+h2, h3 {
+    font-weight: 650 !important;
+    letter-spacing: -0.3px;
+}
+
+/* Dashboard metric cards */
+div[data-testid="stMetric"] {
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    background: rgba(128, 128, 128, 0.045);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+    border-color: rgba(128, 128, 128, 0.5);
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Select boxes */
+div[data-baseweb="select"] {
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab"] {
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+    border-radius: 7px 7px 0 0;
+}
+
+/* Code blocks */
+.stCodeBlock {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+/* Networking exercise result messages */
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+    animation: pageEnter 0.35s ease-out;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+/* Dividers */
+hr {
+    opacity: 0.35;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 ROOT = Path(__file__).parent
 
 
