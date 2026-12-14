@@ -243,5 +243,5 @@ class LogAnalyzer:
                 )
 
         logger.info("CSV report saved to: %s", output_path)
-        logger.info('-'*40)
         return str(out_file)
+    logger.info('-'*40)
