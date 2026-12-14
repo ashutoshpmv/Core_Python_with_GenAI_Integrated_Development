@@ -10,7 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 LOCAL_TZ = ZoneInfo("Asia/Kolkata")
-HORIZONTAL_LINE = "-------------------------"
+HORIZONTAL_LINE = "------------------------------"
 _separator_written = False
 
 
