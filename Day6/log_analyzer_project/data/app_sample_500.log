@@ -1,0 +1,500 @@
+2026-11-15 12:38:40,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=36985
+2026-11-15 12:52:36,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-15 14:12:19,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=83366
+2026-11-15 15:32:06,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-11-15 18:29:40,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=32767
+2026-11-15 21:32:10,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-16 00:03:43,000 [INFO] user.service - User profile updated successfully for user_id=76888
+2026-11-16 00:16:48,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-16 01:59:35,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-93279 has insufficient stock
+2026-11-16 02:53:43,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-16 03:14:28,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-16 03:31:02,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-16 06:01:59,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-16 12:59:06,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-37152 has insufficient stock
+2026-11-16 14:05:12,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_14254 rejected by upstream bank
+2026-11-16 14:11:57,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.55804
+2026-11-16 15:20:43,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_90033
+2026-11-16 16:49:46,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_11292
+2026-11-16 18:06:17,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-47258 has insufficient stock
+2026-11-16 18:34:05,000 [INFO] email.worker - Email notification sent successfully
+2026-11-16 21:29:15,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-17 00:19:21,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-17 02:54:54,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_56441 rejected by upstream bank
+2026-11-17 06:47:49,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-24157 has insufficient stock
+2026-11-17 11:14:59,000 [INFO] user.service - User profile updated successfully for user_id=90748
+2026-11-17 11:46:02,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-17 13:42:18,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-17 15:26:39,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=39595
+2026-11-17 18:38:45,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=11244
+2026-11-17 21:20:16,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-11-18 03:31:39,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-18 07:26:15,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_84506
+2026-11-18 09:03:32,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_33048.csv
+2026-11-18 09:39:19,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=58376
+2026-11-18 11:05:29,000 [WARNING] email.worker - Email delivery delayed for message_id=86403
+2026-11-18 12:49:45,000 [WARNING] auth.service - Repeated login failures detected for user_id=39975
+2026-11-18 13:18:54,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_27668
+2026-11-18 14:15:01,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-11-18 15:19:38,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-18 15:39:47,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-18 16:21:50,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-18 16:23:50,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-18 18:49:55,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=31086
+2026-11-18 19:19:10,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-11-18 20:04:24,000 [INFO] email.worker - Email notification sent successfully
+2026-11-18 21:45:46,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_64349.csv
+2026-11-18 22:56:25,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-19 00:06:46,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-19 00:45:07,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-1423 has insufficient stock
+2026-11-19 01:04:24,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_12925.csv
+2026-11-19 01:05:35,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-19 06:20:27,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-11-19 06:55:49,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=57414
+2026-11-19 10:50:18,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-19 11:42:11,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-19 19:00:03,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-19 19:23:08,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_77459 rejected by upstream bank
+2026-11-19 19:48:19,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-42830 has insufficient stock
+2026-11-19 19:55:26,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_17987
+2026-11-19 21:33:16,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=25054
+2026-11-19 21:34:24,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-19 23:28:24,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-20 01:29:49,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-20 09:39:39,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_94209.csv
+2026-11-20 12:44:45,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-20 13:29:41,000 [WARNING] auth.service - Repeated login failures detected for user_id=45239
+2026-11-20 14:18:34,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-11-20 16:58:25,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-20 19:57:01,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-20 20:26:15,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=61872
+2026-11-20 20:34:07,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=42165
+2026-11-20 20:56:00,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-20 23:26:30,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=89090
+2026-11-20 23:45:50,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_76963.csv
+2026-11-21 02:40:08,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-21 03:30:59,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=3588
+2026-11-21 04:44:25,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-21 05:05:19,000 [WARNING] user.service - User profile update took longer than expected
+2026-11-21 06:19:10,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=55067
+2026-11-21 10:50:32,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_45749.csv
+2026-11-21 11:00:20,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=9205
+2026-11-21 12:05:53,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-21 12:52:15,000 [WARNING] email.worker - Email delivery delayed for message_id=17434
+2026-11-21 12:52:31,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-21 13:35:22,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=10667
+2026-11-21 16:04:03,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=59490
+2026-11-21 16:53:01,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=3604
+2026-11-22 02:01:54,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-22 02:20:28,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=28099
+2026-11-22 02:45:16,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-22 02:51:31,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-22 04:38:38,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-11-22 05:27:40,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-22 05:50:12,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-12276 has insufficient stock
+2026-11-22 06:24:31,000 [WARNING] auth.service - Repeated login failures detected for user_id=61556
+2026-11-22 06:36:50,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-11-22 06:40:31,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-22 07:58:02,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_43099
+2026-11-22 08:02:12,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_48152 rejected by upstream bank
+2026-11-22 09:17:44,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-22 09:46:12,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-22 09:50:14,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-22 10:53:14,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-22 11:33:45,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-11-22 12:02:00,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-22 13:29:27,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=59337
+2026-11-22 16:41:21,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-22 18:28:07,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-22 18:56:09,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_9653
+2026-11-22 19:59:27,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.10138
+2026-11-22 22:26:58,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-23 03:07:00,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-45343 has insufficient stock
+2026-11-23 04:39:49,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-23 06:08:49,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-23 08:00:15,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-23 11:33:34,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-11-23 11:47:32,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-23 12:19:21,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=21246
+2026-11-23 14:04:55,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_37178.csv
+2026-11-23 14:50:54,000 [WARNING] email.worker - Email delivery delayed for message_id=26661
+2026-11-23 16:34:19,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-23 17:36:53,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=72588
+2026-11-23 18:45:12,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-23 19:32:01,000 [INFO] inventory.service - Inventory synchronization completed
+2026-11-23 21:58:57,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_1011 rejected by upstream bank
+2026-11-24 01:39:38,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-86125 has insufficient stock
+2026-11-24 01:45:56,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-24 02:18:57,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-24 02:49:17,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-24 03:48:39,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-24 05:28:41,000 [INFO] email.worker - Email notification sent successfully
+2026-11-24 06:20:04,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-24 10:38:47,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=9650
+2026-11-24 13:20:22,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-24 13:50:42,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=5009
+2026-11-24 14:16:21,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-24 14:47:58,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-11-24 15:44:11,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-24 16:29:39,000 [INFO] api.server - Health check completed successfully with status 200
+2026-11-24 19:30:10,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-24 21:49:36,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-25 02:28:31,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-25 02:40:03,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-69861 has insufficient stock
+2026-11-25 05:20:24,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=96229
+2026-11-25 05:37:04,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_30122 rejected by upstream bank
+2026-11-25 06:36:03,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-25 09:05:05,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-25 09:23:12,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=36972
+2026-11-25 09:25:08,000 [INFO] api.server - Health check completed successfully with status 200
+2026-11-25 10:32:05,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=2888
+2026-11-25 11:31:32,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=53295
+2026-11-25 12:04:56,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-25 12:32:11,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=39977
+2026-11-25 12:52:44,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-11-25 13:09:13,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-25 13:15:47,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=41808
+2026-11-25 13:47:54,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-25 18:31:20,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=78229
+2026-11-25 19:15:14,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-11-25 19:32:48,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-25 21:15:19,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_9101 rejected by upstream bank
+2026-11-25 21:26:11,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-25 21:51:57,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=54307
+2026-11-25 22:32:25,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-25 23:22:39,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=23498
+2026-11-25 23:38:50,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-26 00:45:58,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_10327.csv
+2026-11-26 01:14:49,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-26 02:45:46,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=74052
+2026-11-26 04:12:45,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-26 07:50:26,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-26 08:53:27,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-11-26 09:18:42,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-26 10:18:01,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-26 11:04:33,000 [INFO] inventory.service - Inventory synchronization completed
+2026-11-26 11:52:47,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=10028
+2026-11-26 15:00:03,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-11-26 15:00:38,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_40559 rejected by upstream bank
+2026-11-26 19:21:11,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-26 19:47:36,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.16587
+2026-11-26 20:15:43,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-26 20:30:51,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-11-26 20:59:18,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-27 01:57:02,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-11-27 01:57:26,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=75867
+2026-11-27 02:43:06,000 [WARNING] user.service - User profile update took longer than expected
+2026-11-27 03:15:33,000 [WARNING] auth.service - Repeated login failures detected for user_id=73497
+2026-11-27 03:47:04,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_48789
+2026-11-27 05:47:17,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_65560 rejected by upstream bank
+2026-11-27 06:33:10,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_43135
+2026-11-27 06:50:31,000 [INFO] user.service - User profile updated successfully for user_id=60431
+2026-11-27 07:59:07,000 [WARNING] user.service - User profile update took longer than expected
+2026-11-27 10:48:19,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_30904
+2026-11-27 11:36:49,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=33646
+2026-11-27 12:07:15,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_98832
+2026-11-27 13:08:34,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-11-27 13:55:46,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-11-27 14:29:12,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-27 15:11:08,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=1387
+2026-11-27 17:09:37,000 [INFO] api.server - Health check completed successfully with status 200
+2026-11-27 19:44:41,000 [WARNING] auth.service - Repeated login failures detected for user_id=90557
+2026-11-27 20:02:38,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-27 20:13:20,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_93432 rejected by upstream bank
+2026-11-27 20:24:02,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.60669
+2026-11-27 20:49:30,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.53370
+2026-11-27 22:25:41,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_87231
+2026-11-28 00:27:48,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-28 03:09:47,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_76224
+2026-11-28 03:12:42,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_34321.csv
+2026-11-28 06:49:00,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-28 12:15:50,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-28 13:04:22,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-11-28 15:49:59,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_4807.csv
+2026-11-28 16:14:04,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-28 16:25:06,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=97319
+2026-11-28 17:30:51,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_21887
+2026-11-28 17:32:15,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-28 22:07:49,000 [INFO] file.processor - File uploaded and processed successfully
+2026-11-28 22:13:40,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-28 22:29:40,000 [WARNING] email.worker - Email delivery delayed for message_id=11976
+2026-11-28 22:29:54,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=23713
+2026-11-29 00:03:06,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=47189
+2026-11-29 01:38:38,000 [INFO] user.service - User profile updated successfully for user_id=55639
+2026-11-29 03:04:00,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=92324
+2026-11-29 05:52:29,000 [INFO] user.service - User profile updated successfully for user_id=80640
+2026-11-29 06:07:07,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=85313
+2026-11-29 09:36:50,000 [INFO] email.worker - Email notification sent successfully
+2026-11-29 09:38:56,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-29 10:03:55,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=3229
+2026-11-29 10:05:07,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-11-29 12:51:40,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-29 14:02:27,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=48711
+2026-11-29 14:03:56,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.13444
+2026-11-29 15:17:01,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-29 17:32:20,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=84582
+2026-11-29 17:32:56,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=75674
+2026-11-29 18:03:25,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-8062 has insufficient stock
+2026-11-29 18:09:52,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-29 20:12:40,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-65730 has insufficient stock
+2026-11-29 20:15:25,000 [INFO] file.processor - File uploaded and processed successfully
+2026-11-29 20:28:36,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-29 23:03:01,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_67239
+2026-11-29 23:17:05,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-11-29 23:35:26,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=83319
+2026-11-30 00:16:31,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-30 01:06:22,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-30 01:54:57,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-30 01:56:16,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-30 04:37:49,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_56906 rejected by upstream bank
+2026-11-30 04:58:04,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-30 05:12:51,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-30 05:21:42,000 [INFO] network.monitor - Network connectivity restored
+2026-11-30 05:35:20,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=48614
+2026-11-30 05:49:18,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.34610
+2026-11-30 06:07:49,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-11-30 06:32:58,000 [INFO] email.worker - Email notification sent successfully
+2026-11-30 06:37:32,000 [INFO] file.processor - File uploaded and processed successfully
+2026-11-30 06:54:38,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-11-30 07:51:51,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-11-30 07:55:43,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=12684
+2026-11-30 08:26:18,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-25085 has insufficient stock
+2026-11-30 08:31:50,000 [WARNING] email.worker - Email delivery delayed for message_id=77939
+2026-11-30 11:03:33,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-11-30 11:59:04,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-11-30 14:58:08,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-11-30 15:03:00,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-11-30 15:59:32,000 [INFO] file.processor - File uploaded and processed successfully
+2026-11-30 16:00:35,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_6975
+2026-11-30 17:01:19,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=85800
+2026-11-30 19:16:33,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_37895.csv
+2026-11-30 19:41:45,000 [INFO] email.worker - Email notification sent successfully
+2026-11-30 19:49:28,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_80873
+2026-11-30 21:39:21,000 [INFO] api.server - Health check completed successfully with status 200
+2026-11-30 22:46:13,000 [WARNING] auth.service - Repeated login failures detected for user_id=44088
+2026-11-30 23:49:28,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-11-30 23:50:57,000 [INFO] email.worker - Email notification sent successfully
+2026-12-01 00:10:40,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-01 04:21:36,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_45963 rejected by upstream bank
+2026-12-01 05:09:28,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-01 05:16:53,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-12-01 05:49:30,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-01 05:54:11,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-01 06:15:34,000 [WARNING] email.worker - Email delivery delayed for message_id=2424
+2026-12-01 06:34:47,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=86595
+2026-12-01 08:09:00,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-01 08:43:38,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-01 09:15:44,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_33949 rejected by upstream bank
+2026-12-01 13:37:30,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_10433.csv
+2026-12-01 14:19:28,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-01 15:22:10,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_91605
+2026-12-01 16:15:30,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=89900
+2026-12-01 17:34:51,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-01 19:47:02,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_82315
+2026-12-01 21:47:56,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-01 22:05:36,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-22107 has insufficient stock
+2026-12-02 00:45:37,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=19930
+2026-12-02 02:38:24,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-12-02 05:34:03,000 [INFO] api.server - Health check completed successfully with status 200
+2026-12-02 11:58:53,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-02 14:40:26,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-02 15:05:12,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_50484.csv
+2026-12-02 17:22:44,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_70375
+2026-12-02 18:43:00,000 [INFO] inventory.service - Inventory synchronization completed
+2026-12-02 20:02:51,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-12-02 21:06:21,000 [WARNING] email.worker - Email delivery delayed for message_id=64214
+2026-12-02 21:24:48,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-46196 has insufficient stock
+2026-12-02 22:12:36,000 [INFO] inventory.service - Inventory synchronization completed
+2026-12-02 22:26:33,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-02 23:20:51,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_10624.csv
+2026-12-03 02:39:16,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-03 04:33:39,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-03 06:07:29,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-96193 has insufficient stock
+2026-12-03 07:19:41,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-03 07:27:15,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.80747
+2026-12-03 08:01:43,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=71063
+2026-12-03 08:03:45,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-03 09:39:45,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.25944
+2026-12-03 09:53:36,000 [INFO] file.processor - File uploaded and processed successfully
+2026-12-03 11:37:26,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-03 12:20:32,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-03 15:40:42,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-03 16:52:38,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-12-03 17:06:40,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-03 17:59:51,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-12-03 19:28:53,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-03 19:41:23,000 [WARNING] auth.service - Repeated login failures detected for user_id=81906
+2026-12-03 20:42:16,000 [INFO] inventory.service - Inventory synchronization completed
+2026-12-03 22:18:37,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-65904 has insufficient stock
+2026-12-03 23:57:33,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-12-04 01:25:39,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_74369.csv
+2026-12-04 03:01:44,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-12-04 04:49:05,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_21611.csv
+2026-12-04 06:38:12,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-8901 has insufficient stock
+2026-12-04 07:24:37,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-04 07:46:50,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-04 09:44:20,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-04 10:33:01,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-04 14:22:12,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-04 15:20:11,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_53684 rejected by upstream bank
+2026-12-04 15:27:48,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-04 16:20:41,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-04 17:11:18,000 [INFO] email.worker - Email notification sent successfully
+2026-12-04 21:57:08,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-12-04 23:07:21,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.89100
+2026-12-05 01:58:01,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-05 02:27:22,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_94394
+2026-12-05 02:28:07,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-05 07:41:24,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=8067
+2026-12-05 08:47:16,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-05 11:52:47,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-05 12:55:43,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-93840 has insufficient stock
+2026-12-05 13:47:00,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_46483 rejected by upstream bank
+2026-12-05 14:24:09,000 [INFO] email.worker - Email notification sent successfully
+2026-12-05 15:59:41,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-05 18:51:07,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_34175.csv
+2026-12-05 22:32:40,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.97388
+2026-12-05 23:36:31,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-05 23:41:22,000 [INFO] file.processor - File uploaded and processed successfully
+2026-12-05 23:50:51,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_63835.csv
+2026-12-06 00:27:30,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-12-06 00:44:47,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-06 03:02:04,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-06 03:06:03,000 [WARNING] email.worker - Email delivery delayed for message_id=60588
+2026-12-06 04:08:12,000 [CRITICAL] payment.gateway - Payment processing queue is unavailable
+2026-12-06 05:14:10,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_22127
+2026-12-06 05:20:48,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=11020
+2026-12-06 06:35:59,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-12-06 07:14:15,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-06 10:13:19,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-06 16:22:53,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-07 00:06:09,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-07 00:24:53,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-07 01:41:38,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_69619
+2026-12-07 02:02:27,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_57098 rejected by upstream bank
+2026-12-07 02:18:50,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-07 05:16:33,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_89100
+2026-12-07 05:47:21,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_12848
+2026-12-07 06:06:06,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-07 07:20:26,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=69218
+2026-12-07 07:42:59,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-07 07:43:30,000 [INFO] user.service - User profile updated successfully for user_id=22613
+2026-12-07 08:02:34,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-07 08:27:13,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-07 09:21:12,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-07 10:22:24,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-12-07 16:14:37,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-12-07 19:02:52,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_62232
+2026-12-07 19:04:45,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-07 20:21:11,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-07 21:00:51,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-07 23:50:44,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-94130 has insufficient stock
+2026-12-08 01:43:04,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-12-08 02:18:23,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-08 02:52:15,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.11063
+2026-12-08 03:09:15,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-08 04:26:38,000 [WARNING] auth.service - Repeated login failures detected for user_id=75679
+2026-12-08 05:40:13,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-08 05:56:56,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-08 06:41:38,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-12-08 07:40:31,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=2818
+2026-12-08 09:49:27,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_74931
+2026-12-08 12:19:53,000 [ERROR] user.service - UserNotFoundError: No user found for user_id=84035
+2026-12-08 18:08:34,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-44910 has insufficient stock
+2026-12-08 18:38:02,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-38288 has insufficient stock
+2026-12-08 19:36:49,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_26106 rejected by upstream bank
+2026-12-08 21:27:10,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-08 22:32:10,000 [INFO] email.worker - Email notification sent successfully
+2026-12-08 22:47:24,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-09 00:09:10,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-12-09 01:27:08,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_30397 rejected by upstream bank
+2026-12-09 01:33:17,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-09 02:26:01,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-12-09 04:20:49,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-09 05:12:09,000 [INFO] user.service - User profile updated successfully for user_id=43949
+2026-12-09 05:55:21,000 [CRITICAL] network.monitor - Network interface eth0 is down
+2026-12-09 06:03:13,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-12-09 06:08:31,000 [INFO] inventory.service - Inventory synchronization completed
+2026-12-09 07:14:46,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-09 12:36:45,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-42519 has insufficient stock
+2026-12-09 13:18:03,000 [INFO] network.monitor - Network connectivity restored
+2026-12-09 14:40:00,000 [ERROR] payment.gateway - PaymentGatewayTimeout: No response received from payment provider
+2026-12-09 14:49:44,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.8136
+2026-12-09 15:20:47,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-09 16:48:26,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=3148
+2026-12-09 17:40:49,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-09 20:21:06,000 [INFO] inventory.service - Inventory synchronization completed
+2026-12-09 23:05:21,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_4338.csv
+2026-12-10 00:39:21,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-10 05:24:00,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=48920
+2026-12-10 05:32:56,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-10 05:44:23,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-10 07:23:13,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-10 08:03:37,000 [INFO] user.service - User profile updated successfully for user_id=18437
+2026-12-10 10:44:16,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-34120 has insufficient stock
+2026-12-10 13:14:11,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-10 14:50:42,000 [WARNING] auth.service - Repeated login failures detected for user_id=14970
+2026-12-10 20:44:16,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_83397
+2026-12-10 20:46:52,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_66166 rejected by upstream bank
+2026-12-10 20:54:27,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.59909
+2026-12-11 00:54:17,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-11 00:59:55,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-11 01:04:40,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-11 01:51:22,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-11 04:41:50,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_23888 rejected by upstream bank
+2026-12-11 05:05:36,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-11 06:50:59,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-11 07:46:26,000 [CRITICAL] db.connector - DatabaseUnavailableError: Connection pool exhausted
+2026-12-11 08:55:56,000 [INFO] email.worker - Email notification sent successfully
+2026-12-11 10:39:59,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_71408
+2026-12-11 11:49:03,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=5156
+2026-12-11 13:43:10,000 [WARNING] auth.service - Repeated login failures detected for user_id=45480
+2026-12-11 14:44:16,000 [INFO] api.server - Health check completed successfully with status 200
+2026-12-11 14:46:49,000 [WARNING] cache.manager - Cache memory usage exceeded 80 percent
+2026-12-11 14:52:21,000 [ERROR] api.server - RequestTimeoutError: Request exceeded 30 second limit
+2026-12-11 15:36:25,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=98941
+2026-12-11 18:28:12,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-11 19:40:35,000 [INFO] api.server - Health check completed successfully with status 200
+2026-12-11 19:58:51,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=88772
+2026-12-11 20:01:22,000 [ERROR] inventory.service - InsufficientStockError: Product SKU-86142 has insufficient stock
+2026-12-11 20:49:47,000 [ERROR] auth.service - TokenValidationError: Expired JWT signature for session_id=36693
+2026-12-11 23:14:40,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=29902
+2026-12-12 00:45:11,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.10130
+2026-12-12 04:50:21,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-12 07:24:49,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-12 07:30:28,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-12-12 07:42:05,000 [CRITICAL] auth.service - Authentication service unavailable
+2026-12-12 11:36:16,000 [ERROR] db.connector - ConnectionTimeoutError: Failed to acquire connection within 5000ms
+2026-12-12 12:20:50,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.96853
+2026-12-12 15:02:51,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_60020 rejected by upstream bank
+2026-12-12 20:58:51,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-12 22:19:46,000 [INFO] file.processor - File uploaded and processed successfully
+2026-12-13 00:01:55,000 [WARNING] inventory.service - Inventory synchronization is delayed
+2026-12-13 03:11:09,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_59882.csv
+2026-12-13 03:20:26,000 [ERROR] cache.manager - CacheReadError: Unable to read key cache_87251
+2026-12-13 06:00:09,000 [WARNING] auth.service - Repeated login failures detected for user_id=12594
+2026-12-13 06:21:12,000 [ERROR] network.monitor - NetworkConnectionError: Connection lost to host 10.0.0.5359
+2026-12-13 06:26:42,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-13 06:58:25,000 [WARNING] payment.gateway - Payment retry scheduled for transaction tx_86888
+2026-12-13 08:54:58,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_80654 rejected by upstream bank
+2026-12-13 09:02:50,000 [ERROR] payment.gateway - PaymentDeclinedException: Transaction tx_19075 rejected by upstream bank
+2026-12-13 11:58:22,000 [ERROR] email.worker - SMTPConnectionError: Unable to connect to mail server
+2026-12-13 13:47:07,000 [WARNING] user.service - User profile update took longer than expected
+2026-12-13 14:32:07,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-12-13 16:05:26,000 [WARNING] file.processor - Uploaded file size is close to the configured limit
+2026-12-13 18:32:42,000 [WARNING] db.connector - Database connection pool usage reached 85 percent
+2026-12-13 20:20:58,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=31824
+2026-12-13 20:49:01,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=80845
+2026-12-13 20:57:34,000 [INFO] api.server - Health check completed successfully with status 200
+2026-12-13 20:59:01,000 [WARNING] api.server - HTTP 429 Too Many Requests from client_id=52869
+2026-12-13 23:12:02,000 [INFO] cache.manager - Cache cleanup completed successfully
+2026-12-14 00:07:21,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=35024
+2026-12-14 00:47:50,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=66579
+2026-12-14 01:10:20,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=56942
+2026-12-14 03:45:26,000 [ERROR] auth.service - AuthenticationError: Invalid credentials for user_id=36308
+2026-12-14 03:49:27,000 [WARNING] network.monitor - Packet loss exceeded threshold on gateway router
+2026-12-14 04:41:00,000 [INFO] api.server - Health check completed successfully with status 200
+2026-12-14 05:37:52,000 [ERROR] file.processor - FileProcessingError: Unable to process upload file_52950.csv
+2026-12-14 06:21:30,000 [ERROR] db.connector - ConnectionTimeoutError: Database host db-prod-01 did not respond
+2026-12-14 07:54:09,000 [ERROR] api.server - HTTP 500 Internal Server Error on endpoint /api/v1/orders
+2026-12-14 10:58:44,000 [WARNING] inventory.service - Inventory synchronization is delayed
