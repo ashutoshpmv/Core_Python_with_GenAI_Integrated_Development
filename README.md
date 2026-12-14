@@ -62,7 +62,7 @@ A modular Python CLI and Streamlit application for application log analysis.
 
 | Participant | Contribution |
 |---|---|
-| **Ashutosh Kumar Singh** | `parser.py` – Log streaming, regex parsing, normalization, and event classification. |
+| **Ashutosh Kumar Singh** | `parser.py`,`analyzer.py` – Log streaming, regex parsing, normalization, event classification, and Error analysis. |
 | **Harivansh Chauhan** | `analyzer.py`, `logger_config.py`, `tests/` – Error analysis, report generation, logging, and unit testing. |
 
 ---
