@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 IST_TZ = ZoneInfo("Asia/Kolkata")
 logger = logging.getLogger("LogAnalyzerApp")
+RUN_SEPARATOR = "--------------------*******------------------------"
 
 
 class LogAnalyzer:
@@ -244,4 +245,4 @@ class LogAnalyzer:
 
         logger.info("CSV report saved to: %s", output_path)
         return str(out_file)
-    logger.info('-'*40)
+    
