@@ -131,8 +131,8 @@ The interactive Log Analyzer dashboard provides:
 
 | Participant | Responsibility |
 |---|---|
-| **Participant 1 - Ashutosh Kumar Singh ** | `src/parser.py` – Generator-based file streaming, regex log extraction, message normalization, and event classification. |
-| **Participant 2 -  Harivansh Chauhan ** | `src/analyzer.py`, `src/logger_config.py`, `tests/` – Counter-based frequency analysis, top recurring error ranking, TXT/CSV report generation, operational logging, and unit testing. |
+| **Participant 1 - Ashutosh Kumar Singh** | `src/parser.py` – Generator-based file streaming, regex log extraction, message normalization, and event classification. |
+| **Participant 2 -  Harivansh Chauhan** | `src/analyzer.py`, `src/logger_config.py`, `tests/` – Counter-based frequency analysis, top recurring error ranking, TXT/CSV report generation, operational logging, and unit testing. |
 
 ---
 
