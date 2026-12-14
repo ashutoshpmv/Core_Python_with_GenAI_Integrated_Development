@@ -3,8 +3,8 @@
 analyzer.py (Participant 2)
 
 Performs Counter-based log aggregation, top recurring error identification,
-last 7 days error monitoring, and exports operational summaries
-to console, text report, and CSV report.
+last 7 days error monitoring, report duration calculation, and exports
+operational summaries to console, text report, and CSV report.
 """
 
 import csv
@@ -13,7 +13,7 @@ import logging
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger("LogAnalyzerApp")
 
@@ -23,7 +23,7 @@ class LogAnalyzer:
 
     def __init__(self, top_n: int = 5) -> None:
 
-        self.top_n = top_n
+        self.top_n = max(1, top_n)
 
         # Overall statistics
         self.level_counts: Counter = Counter()
@@ -39,9 +39,12 @@ class LogAnalyzer:
         # Errors occurring in the last 7 days
         self.recent_error_frequency: Counter = Counter()
 
-        # First and last timestamps
+        # Earliest and latest timestamps
         self.first_timestamp: str = "N/A"
         self.last_timestamp: str = "N/A"
+
+        self.first_datetime: Optional[datetime] = None
+        self.last_datetime: Optional[datetime] = None
 
         # File processing statistics
         self.stream_stats: Dict[str, int] = {
@@ -66,11 +69,6 @@ class LogAnalyzer:
 
             ts = entry["timestamp"]
 
-            if self.first_timestamp == "N/A":
-                self.first_timestamp = ts
-
-            self.last_timestamp = ts
-
             level = entry["level"]
             module = entry["module"]
             category = entry["category"]
@@ -82,16 +80,32 @@ class LogAnalyzer:
                     ts.replace(",", ".")
                 )
 
-                # Remove timezone information if present,
-                # so comparison uses the computer's local time.
+                # Convert timezone-aware timestamp to local time
+                # so comparisons use the computer's local time.
                 if log_time.tzinfo is not None:
                     log_time = log_time.astimezone().replace(
                         tzinfo=None
                     )
 
-            except ValueError:
+            except (ValueError, TypeError, AttributeError):
                 logger.warning("Invalid timestamp: %s", ts)
                 continue
+
+            # Track the earliest timestamp
+            if (
+                self.first_datetime is None
+                or log_time < self.first_datetime
+            ):
+                self.first_datetime = log_time
+                self.first_timestamp = ts
+
+            # Track the latest timestamp
+            if (
+                self.last_datetime is None
+                or log_time > self.last_datetime
+            ):
+                self.last_datetime = log_time
+                self.last_timestamp = ts
 
             # Update overall statistics
             self.level_counts[level] += 1
@@ -125,7 +139,27 @@ class LogAnalyzer:
         logger.info("Log aggregation completed.")
 
     # ---------------------------------------------------------
-    # 2. GET TOP RECURRING ERRORS (ALL TIME)
+    # 2. REPORT DURATION (DAYS)
+    # ---------------------------------------------------------
+
+    def get_report_duration_days(self) -> int:
+        """
+        Calculates the inclusive calendar-day duration
+        between the earliest and latest log timestamps.
+        """
+
+        if (
+            self.first_datetime is None
+            or self.last_datetime is None
+        ):
+            return 0
+
+        return (
+            self.last_datetime.date() - self.first_datetime.date()
+        ).days + 1
+
+    # ---------------------------------------------------------
+    # 3. GET TOP N RECURRING ERRORS (ALL TIME)
     # ---------------------------------------------------------
 
     def get_top_errors(self) -> List[Dict[str, Any]]:
@@ -148,7 +182,7 @@ class LogAnalyzer:
         return top_list
 
     # ---------------------------------------------------------
-    # 3. GET TOP ERRORS FROM LAST 7 DAYS
+    # 4. GET TOP ERRORS FROM LAST 7 DAYS
     # ---------------------------------------------------------
 
     def get_recent_top_errors(self) -> List[Dict[str, Any]]:
@@ -174,7 +208,7 @@ class LogAnalyzer:
         return recent_errors
 
     # ---------------------------------------------------------
-    # 4. BUILD TEXT SUMMARY
+    # 5. BUILD TEXT SUMMARY
     # ---------------------------------------------------------
 
     def build_text_summary(self, source_file: str) -> str:
@@ -192,13 +226,16 @@ class LogAnalyzer:
         total_warnings = self.level_counts["WARNING"]
         total_info = self.level_counts["INFO"]
 
+        report_duration = self.get_report_duration_days()
+
         lines = [
             "=" * 72,
             "OPERATIONAL LOG ANALYSIS & ERROR MONITORING REPORT",
             "=" * 72,
             f"Source Log File   : {source_file}",
             f"Report Generated  : {generated_at}",
-            f"Log Time Window   : {self.first_timestamp}  -->  {self.last_timestamp}",
+            f"Log Time Window   : {self.first_timestamp}  --> {self.last_timestamp}",
+            f"Report Duration   : {report_duration} Days",
             "-" * 72,
             "1. FILE PROCESSING & SEVERITY OVERVIEW",
             "-" * 72,
@@ -292,7 +329,7 @@ class LogAnalyzer:
         return "\n".join(lines)
 
     # ---------------------------------------------------------
-    # 5. EXPORT TEXT REPORT
+    # 6. EXPORT TEXT REPORT
     # ---------------------------------------------------------
 
     def export_text_report(
@@ -323,7 +360,7 @@ class LogAnalyzer:
         return path
 
     # ---------------------------------------------------------
-    # 6. EXPORT CSV REPORT
+    # 7. EXPORT CSV REPORT
     # ---------------------------------------------------------
 
     def export_csv_report(self, output_path: str) -> Path:
@@ -351,6 +388,14 @@ class LogAnalyzer:
                 "Key / Module",
                 "Detail / Error Pattern",
                 "Count"
+            ])
+
+            # Report duration
+            writer.writerow([
+                "Report Duration",
+                "Calendar Days",
+                "Inclusive date range",
+                self.get_report_duration_days()
             ])
 
             # Severity statistics
