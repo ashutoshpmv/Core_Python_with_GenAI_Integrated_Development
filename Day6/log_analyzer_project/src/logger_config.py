@@ -22,7 +22,7 @@ class ISTFormatter(logging.Formatter):
 
 
 def setup_app_logger(log_file_path: str = "output/tool_execution.log") -> logging.Logger:
-    """Initialize and return LogAnalyzerApp logger with IST timestamps."""
+    """Initialize and return LogAnalyzerApp logger with IST timestamps, clearing prior logs on run."""
     log_path = Path(log_file_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -37,7 +37,7 @@ def setup_app_logger(log_file_path: str = "output/tool_execution.log") -> loggin
         if target_logger.handlers:
             target_logger.handlers.clear()
 
-        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler = logging.FileHandler(log_path, mode="w", encoding="utf-8")
         file_handler.setFormatter(formatter)
         target_logger.addHandler(file_handler)
 
