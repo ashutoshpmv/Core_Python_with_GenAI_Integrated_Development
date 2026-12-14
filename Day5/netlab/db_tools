@@ -1,0 +1,119 @@
+"""
+db_tools.py - Python <-> Database with sqlite3 (+ JSON)  (Notes: DB section)
+
+Development steps (from notes):
+  1. import sqlite3                          (built in, nothing to install)
+  2. sqlite3.connect('db-file')  -> connection_object
+  3. connection_object.cursor()  -> statement_object
+  4. statement_object.execute(SQL)
+  5. connection_object.commit()              (save changes)
+  6. connection_object.close()               (release the DB)
+
+Fetch methods (from notes):
+  fetchone()    -> one row, then the cursor moves on
+  fetchall()    -> list of all remaining rows
+  fetchmany(n)  -> list of n rows
+  for row in cursor -> generator style, one row at a time
+"""
+import json
+import sqlite3
+
+DB_NAME = "netlab.db"   # the DB file is created in the current folder
+
+
+# Step 2: connect
+def get_connection(db_name=DB_NAME):
+    """sqlite3.connect creates the file if it does not exist."""
+    return sqlite3.connect(db_name)
+
+
+def create_table(conn):
+    """Step 3 + 4: create a cursor and execute CREATE TABLE."""
+    cur = conn.cursor()
+    # DROP first so each run starts clean (demo only - this deletes old data)
+    cur.execute("DROP TABLE IF EXISTS device")
+    cur.execute("""
+        CREATE TABLE device(
+            did      INT,      -- device id
+            dname    TEXT,     -- device name e.g. router1
+            dtype    TEXT,     -- router / switch / firewall / ai-server
+            dsite    TEXT,     -- city where the device is installed
+            dstatus  TEXT,     -- UP / DOWN
+            dlatency INT       -- response time in ms
+        )""")
+
+
+def insert_device(conn, row):
+    """
+    Insert one row. row is a tuple with 6 values.
+    The ? placeholders are parameter binding: values are passed separately,
+    so they can never be treated as SQL code (prevents SQL injection).
+    """
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO device(did,dname,dtype,dsite,dstatus,dlatency) VALUES(?,?,?,?,?,?)",
+        row,
+    )
+
+
+def search_by_site(conn, site):
+    """Fetch all devices in one site. (site,) -> the trailing comma makes it a tuple."""
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM device WHERE dsite = ?", (site,))
+    return cur.fetchall()
+
+
+# ---- the four fetch methods from the notes ----------------------------------
+def fetch_one(conn):
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM device")
+    return cur.fetchone()            # only the first row
+
+
+def fetch_many(conn, n=3):
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM device")
+    return cur.fetchmany(n)          # first n rows
+
+
+def fetch_all(conn):
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM device")
+    return cur.fetchall()            # list of all rows
+
+
+def iterate_devices(conn):
+    """
+    Generator: 'yield' gives one row at a time without loading everything in memory.
+    Use it with: for row in iterate_devices(conn): ...
+    """
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM device")
+    for row in cur:                  # cursor is iterable
+        yield row
+
+
+# ---- JSON conversion (notes: json.dumps / json.loads) ------------------------
+def records_to_json(records):
+    """Python -> JSON string.  indent=4 makes it readable."""
+    return json.dumps(records, indent=4)
+
+
+def json_to_records(json_text):
+    """JSON string -> Python list. Tuples become lists in JSON."""
+    return json.loads(json_text)
+
+
+# ---- demo --------------------------------------------------------------------
+if __name__ == "__main__":
+    conn = get_connection()                       # step 2
+    create_table(conn)                            # step 3-4
+    insert_device(conn, (101, "router1", "router", "pune", "UP", 12))
+    insert_device(conn, (102, "switch1", "switch", "pune", "UP", 3))
+    conn.commit()                                 # step 5 - save
+    print("fetch_one :", fetch_one(conn))
+    print("fetch_many:", fetch_many(conn, 2))
+    print("search    :", search_by_site(conn, "pune"))
+    for row in iterate_devices(conn):
+        print("generator:", row)
+    conn.close()                                  # step 6 - close
