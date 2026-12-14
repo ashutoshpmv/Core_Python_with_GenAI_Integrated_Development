@@ -45,7 +45,6 @@ def get_python_files(folder):
 # =========================================================
 
 st.sidebar.title("🐍 Python Learning Lab")
-
 st.sidebar.caption("Core Python with GenAI")
 
 days = get_day_folders()
@@ -68,7 +67,7 @@ if page == "Learning Dashboard":
     st.title("🐍 Python Learning Lab")
 
     st.subheader(
-        "Core Python with GenAI — 5-Day Learning Journey"
+        "Core Python with GenAI — Learning Journey"
     )
 
     st.write(
@@ -330,14 +329,17 @@ elif page == "Log Analyzer":
 
     use_sample = st.checkbox(
         "Use the default 500-line sample dataset",
-        value=uploaded_file is None
+        value=uploaded_file is None,
+        key="use_sample_log"
     )
 
+    # Top N selection
     top_n = st.slider(
         "Number of recurring errors to display",
         min_value=3,
         max_value=20,
-        value=5
+        value=5,
+        help="Select how many of the most frequent error patterns to display."
     )
 
     analyze_button = st.button(
@@ -426,7 +428,8 @@ elif page == "Log Analyzer":
                     "analyzer": analyzer,
                     "source": source_name,
                     "text_report": text_report,
-                    "csv_data": csv_data
+                    "csv_data": csv_data,
+                    "top_n": top_n
                 }
 
             st.success(
@@ -467,6 +470,10 @@ elif page == "Log Analyzer":
             f"Source file: {result['source']}"
         )
 
+        # -------------------------------------------------
+        # Extract statistics
+        # -------------------------------------------------
+
         total_lines = analyzer.stream_stats["total_lines"]
 
         parsed_lines = analyzer.stream_stats["parsed_lines"]
@@ -482,38 +489,93 @@ elif page == "Log Analyzer":
 
         total_info = analyzer.level_counts["INFO"]
 
+        # New feature: Report Duration
+        report_duration = analyzer.get_report_duration_days()
+
         # -------------------------------------------------
-        # Metrics
+        # METRICS - MAIN OVERVIEW
         # -------------------------------------------------
 
-        col1, col2, col3, col4 = st.columns(4)
+        st.markdown("### 📊 Log Processing Statistics")
 
-        col1.metric("Total Lines", total_lines)
+        col1, col2, col3, col4, col5 = st.columns(5)
 
-        col2.metric("Parsed Lines", parsed_lines)
+        col1.metric(
+            "Total Lines",
+            total_lines
+        )
 
-        col3.metric("Errors", total_errors)
+        col2.metric(
+            "Parsed Lines",
+            parsed_lines
+        )
 
-        col4.metric("Warnings", total_warnings)
+        col3.metric(
+            "Errors",
+            total_errors
+        )
 
-        col5, col6, col7 = st.columns(3)
+        col4.metric(
+            "Warnings",
+            total_warnings
+        )
 
-        col5.metric("INFO", total_info)
+        col5.metric(
+            "Report Duration",
+            f"{report_duration} Days"
+        )
 
-        col6.metric(
+        # -------------------------------------------------
+        # ADDITIONAL METRICS
+        # -------------------------------------------------
+
+        st.markdown("### 🔍 Severity Details")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "INFO",
+            total_info
+        )
+
+        col2.metric(
             "CRITICAL",
             analyzer.level_counts["CRITICAL"]
         )
 
-        col7.metric(
+        col3.metric(
             "Malformed Lines",
             malformed_lines
+        )
+
+        # -------------------------------------------------
+        # LOG TIME WINDOW
+        # -------------------------------------------------
+
+        st.markdown("### 🕒 Log Time Window")
+
+        col1, col2 = st.columns(2)
+
+        col1.metric(
+            "First Log Timestamp",
+            analyzer.first_timestamp
+        )
+
+        col2.metric(
+            "Last Log Timestamp",
+            analyzer.last_timestamp
+        )
+
+        st.caption(
+            "Report Duration is calculated using the inclusive "
+            "calendar-date range between the earliest and latest "
+            "valid log timestamps."
         )
 
         st.divider()
 
         # -------------------------------------------------
-        # Severity distribution
+        # SEVERITY DISTRIBUTION
         # -------------------------------------------------
 
         st.subheader("🚦 Log Severity Distribution")
@@ -524,8 +586,12 @@ elif page == "Log Analyzer":
                 dict(analyzer.level_counts)
             )
 
+        else:
+
+            st.info("No severity information available.")
+
         # -------------------------------------------------
-        # Category breakdown
+        # CATEGORY BREAKDOWN
         # -------------------------------------------------
 
         st.subheader("🗂️ Event Classification")
@@ -536,11 +602,24 @@ elif page == "Log Analyzer":
                 dict(analyzer.category_counts)
             )
 
+        else:
+
+            st.info("No event categories found.")
+
+        st.divider()
+
         # -------------------------------------------------
-        # All-time recurring errors
+        # TOP N RECURRING ERRORS - ALL TIME
         # -------------------------------------------------
 
-        st.subheader("🔥 Most Frequent Errors - All Time")
+        st.subheader(
+            f"🔥 Top {result['top_n']} Recurring Errors - All Time"
+        )
+
+        st.caption(
+            "Errors are grouped by module and normalized error message. "
+            "The ranking is based on their total occurrence count."
+        )
 
         top_errors = analyzer.get_top_errors()
 
@@ -552,8 +631,10 @@ elif page == "Log Analyzer":
                 hide_index=True
             )
 
+            st.markdown("#### Recurring Error Frequency")
+
             st.bar_chart({
-                f"{item['module']} - #{item['rank']}":
+                f"#{item['rank']} - {item['module']}":
                 item["occurrences"]
                 for item in top_errors
             })
@@ -562,11 +643,20 @@ elif page == "Log Analyzer":
 
             st.info("No recurring errors found.")
 
+        st.divider()
+
         # -------------------------------------------------
-        # Recent recurring errors
+        # RECENT RECURRING ERRORS - LAST 7 DAYS
         # -------------------------------------------------
 
-        st.subheader("📅 Most Frequent Errors - Last 7 Days")
+        st.subheader(
+            f"📅 Top {result['top_n']} Errors - Last 7 Days"
+        )
+
+        st.caption(
+            "Displays the most frequent ERROR and CRITICAL patterns "
+            "whose timestamps fall within the last seven days."
+        )
 
         recent_errors = analyzer.get_recent_top_errors()
 
@@ -578,8 +668,10 @@ elif page == "Log Analyzer":
                 hide_index=True
             )
 
+            st.markdown("#### Recent Error Frequency")
+
             st.bar_chart({
-                f"{item['module']} - #{item['rank']}":
+                f"#{item['rank']} - {item['module']}":
                 item["occurrences"]
                 for item in recent_errors
             })
@@ -590,8 +682,10 @@ elif page == "Log Analyzer":
                 "No ERROR or CRITICAL entries in the last 7 days."
             )
 
+        st.divider()
+
         # -------------------------------------------------
-        # Module activity
+        # MODULE ACTIVITY
         # -------------------------------------------------
 
         st.subheader("🖥️ Module Activity")
@@ -602,10 +696,14 @@ elif page == "Log Analyzer":
                 dict(analyzer.module_counts)
             )
 
+        else:
+
+            st.info("No module activity found.")
+
         st.divider()
 
         # -------------------------------------------------
-        # Download reports
+        # DOWNLOAD REPORTS
         # -------------------------------------------------
 
         st.subheader("📥 Download Analysis Reports")
@@ -632,7 +730,7 @@ elif page == "Log Analyzer":
                 use_container_width=True
             )
 
-        with st.expander("View Complete Text Report"):
+        with st.expander("📃 View Complete Text Report"):
 
             st.code(
                 result["text_report"],
